@@ -7,6 +7,11 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
     <!-- Android 13+ -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <!-- @capacitor-community/media groups READ_MEDIA_IMAGES and READ_MEDIA_VIDEO into
+         one alias (publicStorage13Plus); Capacitor requires every permission of an
+         alias to be granted, so READ_MEDIA_VIDEO must be declared too or photo saving
+         always fails on Android 13+ (issue #21). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
 
     <application
         android:allowBackup="true"
